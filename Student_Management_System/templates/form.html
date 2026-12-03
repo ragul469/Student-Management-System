@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ "Edit" if student else "Add" }} Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container narrow">
+        <a class="back" href="{{ url_for('index') }}">← Back to students</a>
+        <section class="panel form-panel">
+            <p class="eyebrow">STUDENT RECORD</p>
+            <h1>{{ "Edit Student" if student else "Add New Student" }}</h1>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="notice {{ category }}">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+            <form method="POST">
+                <label>Full Name *</label>
+                <input name="name" required value="{{ student.name if student else '' }}" placeholder="Enter student name">
+                <label>Email Address *</label>
+                <input name="email" type="email" required value="{{ student.email if student else '' }}" placeholder="student@example.com">
+                <label>Course *</label>
+                <input name="course" required value="{{ student.course if student else '' }}" placeholder="e.g. BCA, Python Full Stack">
+                <label>Phone Number</label>
+                <input name="phone" value="{{ student.phone if student else '' }}" placeholder="Enter phone number">
+                <button class="button full" type="submit">{{ "Update Student" if student else "Save Student" }}</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

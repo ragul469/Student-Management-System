@@ -1,0 +1,45 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0; background: #f3f6fb; color: #172033;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.container { max-width: 1120px; margin: 55px auto; padding: 0 22px; }
+.narrow { max-width: 650px; margin-top: 45px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+h1 { margin: 6px 0 8px; font-size: 30px; }
+.eyebrow { color: #5266d8; font-size: 11px; font-weight: bold; letter-spacing: 1.5px; }
+.subtitle { color: #68738a; margin: 0; }
+.panel { background: white; border: 1px solid #e4e9f2; border-radius: 14px; padding: 24px; box-shadow: 0 8px 25px rgba(30, 45, 80, .05); }
+.button { display: inline-block; border: 0; border-radius: 8px; background: #5266d8; color: white; padding: 12px 17px; font-weight: bold; text-decoration: none; cursor: pointer; }
+.button:hover { background: #4053c0; }
+.secondary { background: #26334f; }
+.search { display: flex; gap: 10px; margin-bottom: 20px; }
+input { width: 100%; border: 1px solid #d9dfeb; border-radius: 8px; padding: 12px; font-size: 14px; }
+.search input { flex: 1; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 760px; }
+th, td { text-align: left; padding: 14px 12px; border-bottom: 1px solid #edf0f5; font-size: 13px; }
+th { color: #758098; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; }
+.student-name { font-weight: bold; }
+.tag { background: #eef0ff; color: #495bc5; border-radius: 20px; padding: 5px 9px; }
+.actions { display: flex; align-items: center; gap: 12px; }
+.actions a, .delete, .clear, .back { color: #5266d8; text-decoration: none; font-weight: bold; }
+.actions form { margin: 0; }
+.delete { border: 0; background: none; cursor: pointer; font-size: 13px; }
+.empty { text-align: center; color: #7a8498; padding: 35px; }
+.count, footer { color: #8791a4; font-size: 12px; margin-top: 18px; }
+footer { text-align: center; margin-top: 28px; }
+.form-panel h1 { margin-bottom: 22px; }
+.form-panel label { display: block; margin: 15px 0 7px; font-size: 13px; font-weight: bold; }
+.full { width: 100%; margin-top: 22px; }
+.back { display: inline-block; margin-bottom: 18px; }
+.notice { padding: 11px 13px; border-radius: 8px; margin: 12px 0; font-size: 13px; }
+.success { background: #e8f8ef; color: #187044; }
+.error { background: #fff0f0; color: #a32d2d; }
+@media (max-width: 650px) {
+    .container { margin-top: 28px; }
+    .topbar { align-items: flex-start; flex-direction: column; }
+    .search { flex-wrap: wrap; }
+    .search input { flex-basis: 100%; }
+    h1 { font-size: 25px; }
+}
